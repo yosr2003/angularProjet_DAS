@@ -1,0 +1,33 @@
+<div class="card" style="width: 18rem;">
+
+  <img [src]="confCard().imageUrl"
+       class="card-img-top"
+       alt="Conference">
+
+  <div class="card-body">
+
+    <h5 class="card-title">
+      {{ confCard().titre | uppercase }}
+    </h5>
+
+    <p class="card-text">
+      {{ confCard().category }}
+    </p>
+
+    <p class="card-text">
+      {{ confCard().date | date:'dd/MM/yyyy' }}
+    </p>
+
+    <button class="btn btn-primary"
+            (click)="addFav.emit(confCard())">
+      Add to Favorites
+    </button>
+
+    <button class="btn btn-primary"
+            (click)="addLike.emit(confCard().id)">
+      Liker {{ confCard().nbLikes }}
+    </button>
+
+  </div>
+
+</div>
