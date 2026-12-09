@@ -10,9 +10,9 @@ export const routes: Routes = [
 
   {
     path: 'conferences',
-    loadComponent: () =>
-      import('./core/conference-list/conference-list')
-        .then(m => m.ConferenceList)
+    loadChildren: () =>
+      import('./features/conferences.routes')
+        .then(m => m.CONFERENCES_ROUTES)
   },
 
   {

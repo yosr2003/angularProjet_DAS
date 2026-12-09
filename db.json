@@ -1,0 +1,34 @@
+{
+  "conferences": [
+    {
+      "titre": "conference1",
+      "description": "test",
+      "date": "2026-10-31",
+      "lieu": "bizerte",
+      "prix": 200,
+      "imageUrl": "images/event.png",
+      "nbPlaces": 10,
+      "category": "seminaire",
+      "nbLikes": 0,
+      "id": "7606"
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "nom": "Amamou",
+      "prenom": "Yosr",
+      "email": "yosr@example.com",
+      "password": "demo123",
+      "role": "ADMIN"
+    },
+    {
+      "id": "2",
+      "nom": "Ben Ali",
+      "prenom": "Ahmed",
+      "email": "ahmed@example.com",
+      "password": "demo456",
+      "role": "USER"
+    }
+  ]
+}

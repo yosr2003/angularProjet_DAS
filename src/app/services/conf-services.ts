@@ -1,31 +1,13 @@
-import { Component, signal } from '@angular/core';
-import { Conference } from '../../models/conference';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { Card } from '../card/card';
-import { Favorite } from '../favorite/favorite';
+import { inject, Injectable, signal } from '@angular/core';
+import { Conference } from '../models/conference';
+import { HttpClient } from '@angular/common/http';
 
-@Component({
-  selector: 'app-conference-list',
-  imports: [CommonModule, FormsModule, Card, Favorite],
-  templateUrl: './conference-list.html',
-  styleUrl: './conference-list.css',
+@Injectable({
+  providedIn: 'root',
 })
-export class ConferenceList {
-
-  x = signal(1);
-
-  constructor() {
-    this.x.set(2);
-    console.log(this.x());
-  }
-
-  title: string = 'Liste des conférences';
-
-  searchItem: string = '';
-
-  favList = signal<Conference[]>([]);
-
+export class ConfServices {
+  http=inject(HttpClient);
+  url=" http://localhost:3000/conferences";
   confList = signal<Conference[]>([
     {
       id: 1,
@@ -77,35 +59,12 @@ export class ConferenceList {
     },
   ]);
 
-  addToFavourite(conf: Conference): void {
+getList(){
+  return this.confList();
 
-    if (this.favList().some(f => f.id === conf.id)) {
-      alert('Cette conférence est déjà dans vos favoris !');
-    } else {
-      this.favList.update(favs => [...favs, conf]);
-    }
-
-  }
-
-  liker(confId: number): void {
-
-    this.confList.update(
-      confs => confs.map(
-        conf => conf.id === confId
-          ? { ...conf, nbLikes: conf.nbLikes + 1 }
-          : conf
-      )
-    );
-
-  }
-
-search() {
-  return this.confList().filter(
-    conf =>
-      conf.nbPlaces > 0 &&
-      conf.titre.toLowerCase()
-        .includes(this.searchItem.toLowerCase())
-  );
+}
+getById(id:number){
+return this.confList().find(conf=>conf.id==id)
 }
 
 }

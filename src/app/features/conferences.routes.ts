@@ -1,0 +1,19 @@
+import { Routes } from '@angular/router';
+
+export const CONFERENCES_ROUTES: Routes = [
+
+  {
+    path: '',
+    loadComponent: () =>
+      import('./conference-list/conference-list')
+        .then(m => m.ConferenceList)
+  },
+
+  {
+    path: ':id',
+    loadComponent: () =>
+      import('./conf-details/conf-details')
+        .then(m => m.ConfDetails)
+  }
+
+];
